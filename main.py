@@ -23,6 +23,9 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate: the sealed scorer rejects entries outside 1-240 chars, so fail
+    # loudly at build time instead of shipping an invalid entry.
+    assert 1 <= len(ENTRY) <= 240, f"entry length {len(ENTRY)} outside 1-240"
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
